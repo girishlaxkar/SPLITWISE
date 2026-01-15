@@ -1,0 +1,41 @@
+ 
+ 
+ /*
+  🔎 What is a Proxy?
+  - A proxy server acts as a middleman between your frontend and backend.
+  - In development, it's often used to bypass CORS (Cross-Origin Resource Sharing) issues.
+  - Example: React app runs on http://localhost:5173, backend runs on http://localhost:3200.
+    → Direct calls from frontend to backend may be blocked by browser CORS policy.
+    → A proxy makes the frontend think it's calling the same origin.
+
+  🛠️ How it Works:
+  - You configure a proxy in your frontend dev server (Vite/React).
+  - When you call axios.get("/api/users"), the dev server forwards it to your backend.
+  - Browser sees it as same-origin → no CORS error.
+  - Backend receives the request normally.
+
+  ⚠️ Why Useful?
+  - Avoids CORS headaches in development.
+  - Lets you hide API keys by routing calls through your backend.
+  - Keeps frontend code clean (no hardcoded backend URLs).
+*/ 
+
+
+
+
+ 
+ 
+ //add this inside your vite.config.js file
+
+ it mean whenever any route have /api then add this to it and as it is an proxy then ur server will thinks
+ that this url request is origin from http://localhost:3000 this route[but this is not rue as it is opened from anbackent port] 
+ so it will solve the cors issue also 
+ 
+ server:{
+    proxy:{
+      '/api':'http://localhost:3000'
+    }
+  },
+
+
+  for solving  this problem u can also perform white listing

@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-const mongoose = require("mongoose");
+
 
 const userSchema = new mongoose.Schema(
   {
@@ -23,10 +23,6 @@ const userSchema = new mongoose.Schema(
       required: [true, "Password is required"],
       minlength: 6,
     },
-    refreshToken: {
-      type: String,
-      default: null, // optional, if you store per-user
-    },
     isVerified: {
       type: Boolean,
       default: false,
@@ -35,7 +31,6 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model("User", userSchema);
 
 // That pre("save") hook is a Mongoose middleware that runs automatically before a document is saved to the database.
 userSchema.pre("save", async function () {
@@ -49,9 +44,7 @@ userSchema.methods.iPc = async function (password) {
 userSchema.methods.generateAccessToken = async function () {
   return jwt.sign(
     {
-      _id: this._id,
-      name: this.name,
-      email: this.email,
+      sub: this._id,
     },
     process.env.JWT_ACCESS_SECRET,
     {

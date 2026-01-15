@@ -1,0 +1,55 @@
+ useEffect(()=>{
+    import axios from "axios";
+
+// Simple GET request
+axios.get("https://api.example.com/data")
+  .then(response => {
+    console.log(response.data); // the actual data
+  })
+  .catch(error => {
+    console.error(error);
+  });
+ },[]);
+
+
+/*
+  📌 Axios vs Fetch — Why Use Axios?
+
+  🔎 Fetch API (native):
+  - Built into browsers (and Node.js v18+).
+  - Requires manual JSON parsing: response.json().
+  - Only rejects on network errors (404/500 must be checked manually via response.ok).
+  - Timeouts and cancellation require AbortController setup.
+  - No built-in interceptors for requests/responses.
+  - Lightweight, no external dependency.
+
+  🔎 Axios (library):
+  - Requires installation: npm install axios.
+  - Automatically parses JSON → response.data gives you the payload directly.
+  - Rejects on both network errors AND bad status codes (>=400).
+  - Built-in support for timeouts and cancellation tokens.
+  - Supports interceptors → useful for attaching JWT tokens or logging globally.
+  - Works consistently in both browser and Node.js environments.
+  - Cleaner syntax, less boilerplate compared to Fetch.
+
+  ⚙️ Example Comparison:
+  // Fetch
+  fetch("https://api.example.com/data")
+    .then(res => {
+      if (!res.ok) throw new Error("HTTP error " + res.status);
+      return res.json();
+    })
+    .then(data => console.log(data))
+    .catch(err => console.error(err));
+
+  // Axios
+  axios.get("https://api.example.com/data")
+    .then(res => console.log(res.data))
+    .catch(err => console.error(err));
+
+  🧠 Mental Model:
+  - Fetch = raw ingredients → you must prepare everything yourself.
+  - Axios = ready-made kitchen toolkit → gives you knives, pans, and recipes already set up.
+  - Use Fetch for simple requests in modern browsers.
+  - Use Axios when you need interceptors, robust error handling, or Node.js support.
+*/
