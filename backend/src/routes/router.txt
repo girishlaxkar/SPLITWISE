@@ -1,0 +1,32 @@
+// ───────────────────────────────────────────────
+// EXPRESS ROUTER CHEAT-SHEET 🛣️
+// ───────────────────────────────────────────────
+
+// import { Router } from "express";
+// ^ Pulls out the Router tool from Express.
+//   Think of it as a way to build a "mini‑app".
+
+// const Routee = Router();
+// ^ Creates a fresh Router instance.
+//   Imagine your main Express app as a BIG CITY 🏙️.
+//   Each Router is a NEIGHBORHOOD with its own streets.
+//   You design streets (routes) inside the neighborhood,
+//   then plug the neighborhood back into the city.
+
+// Example:
+// Routee.get("/hello", (req, res) => {
+//   res.send("Hello from Routee neighborhood!");
+// });
+
+// Mounting the neighborhood into the city:
+// app.use("/api", Routee);
+// ^ Now all Routee’s streets live under /api
+//   → /api/hello responds with "Hello from Routee neighborhood!"
+
+// ───────────────────────────────────────────────
+// 🧠 MEMORY HOOK:
+// Router() = mini‑Express app
+// Main app = big city
+// Routers = neighborhoods with their own streets
+// Mount = connect neighborhood to the city
+// ───────────────────────────────────────────────

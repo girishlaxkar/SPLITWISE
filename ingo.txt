@@ -1,0 +1,45 @@
+api =>1.https://www.splitwise.com/
+      2.https://www.splitwise.com/signup
+      3.https://secure.splitwise.com/#/dashboard
+
+
+
+cors error solution => can use npm i cors and app.use(cors());
+                       can use proxy => if create react app => "proxy":http:localhost:3000[add this in package.json]
+                                        if vite app =>add inside vite.config.js
+                                        server:{
+                                               proxy:{
+                                              '/api':'http://localhost:3000'
+                                                }
+                                               },
+
+// -------------------- Using "action" (HTML way) --------------------
+<form action="/signup" method="POST">
+  {/* 
+    👉 "action" tells the browser where to send form data.
+    👉 Browser will reload the page and send data to /signup.
+    👉 You cannot easily intercept or validate in React before sending.
+    👉 This is standard in plain HTML, NOT React best practice.
+  */}
+  <input type="text" name="email" />
+  <button type="submit">Submit</button>
+</form>
+
+
+// -------------------- Using "onSubmit" (React way) --------------------
+<form onSubmit={handleSubmit}>
+  {/* 
+    👉 "onSubmit" is a React event handler.
+    👉 You get the event object (e) in handleSubmit.
+    👉 You can call e.preventDefault() to stop page reload.
+    👉 You can validate inputs, then send data via axios/fetch.
+    👉 This is the industry standard in React apps.
+  */}
+  <input type="text" name="email" />
+  <button type="submit">Submit</button>
+</form>
+
+function handleSubmit(e) {
+  e.preventDefault(); // ✅ stops browser reload
+  // collect values, validate, send API request
+}
