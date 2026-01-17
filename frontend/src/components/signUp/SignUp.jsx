@@ -47,7 +47,6 @@ function SignUp() {
       console.log("please verify otp", res.data.data.userId);
       setUserId(res.data.data.userId);
       setPending(false);
-
       setLogin("otp"); // move to OTP screen only after success
     } catch (error) {
       console.log("signup Failed", error);
@@ -80,7 +79,7 @@ function SignUp() {
         console.log("signup successfully", res.data);
         console.log(res.data.data);
         setUserData({ email:res.data.data.email, name:res.data.data.name });
-        navigate("/dashboard");
+        navigate("/login");
     } catch (error) {
       console.log("entered in error");
       setPending(false);

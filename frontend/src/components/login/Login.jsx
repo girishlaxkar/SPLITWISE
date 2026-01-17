@@ -10,7 +10,7 @@ function Login() {
   const [password, setPassowrd] = useState("");
   const [errors, setErrors] = useState({});
   const [pending, setPending] = useState(false);
-  const [userId,setUserId] = useState("");
+  const [userToken,setUserToken] = useState("");
   const navigate = useNavigate();
 
   const handleLoginSubmit = async (e) => {
@@ -35,8 +35,7 @@ function Login() {
         password,
       });
       console.log("please verify otp");
-      console.log(res.data.data.userId);
-      setUserId(res.data.data.userId)
+      setUserToken(res.data.data.userToken)
       setLogin("otp");
       setPending(false);
     } catch (error) {
@@ -60,7 +59,7 @@ function Login() {
         return;
       }
       const res = await axios.post("/api/v1/users/verify-login-otp",{
-        userId,otp
+        userToken,otp
       });
       if (res) {
         console.log("user logged in suucessfully",res.data);

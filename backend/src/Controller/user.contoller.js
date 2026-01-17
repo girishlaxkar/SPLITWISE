@@ -16,14 +16,10 @@ const generateRefreshAndAccesstoken = async (userId) => {
 };
 
 const getUsersData = asyncHandler(async (req, res, next) => {
-  try {
     if (!req.user) {
       throw new ApiError(401, "Unauthorized");
     }
     res.send(new ApiRespose(200, req.user, "User data fetched successfully"));
-  } catch (error) {
-    throw new ApiError(500, error?.message || "Internal server error");
-  }
 });
 
 const registerUser = asyncHandler(async (req, res, next) => {
@@ -36,7 +32,6 @@ const registerUser = asyncHandler(async (req, res, next) => {
   if (isExist) {
     throw new ApiError(400, "User Already Exist");
   }
-
   const otp = await sentOtpEmail(email);
   console.log(otp);
   const user = await User.create({
@@ -125,6 +120,8 @@ const loginUser = asyncHandler(async (req, res, next) => {
 
 const verifyLoginOtp = asyncHandler(async (req, res, next) => {
   const { userToken, otp } = req.body; //here userid is coming from loginuser response and otp will come from user
+  console.log(userToken);
+  
   const decoded = jwt.verify(userToken, process.env.JWT_LOGIN_SECRET);
   if (decoded.purpose != "LOGIN_OTP") {
     throw new ApiError(401, "Invalid login token");
@@ -142,9 +139,12 @@ const verifyLoginOtp = asyncHandler(async (req, res, next) => {
   );
   await Otp.deleteOne({ userId });
   const user = await User.findById(userId);
+  console.log(user._id);
   const { refreshToken, accessToken } = await generateRefreshAndAccesstoken(
     user._id
   );
+  console.log("refreshToken ",refreshToken,"accessToken ", accessToken);
+  
 
   await RefreshToken.create({
     userId,

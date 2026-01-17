@@ -44,7 +44,7 @@ userSchema.methods.iPc = async function (password) {
 userSchema.methods.generateAccessToken = async function () {
   return jwt.sign(
     {
-      sub: this._id,
+      _id: this._id,
     },
     process.env.JWT_ACCESS_SECRET,
     {

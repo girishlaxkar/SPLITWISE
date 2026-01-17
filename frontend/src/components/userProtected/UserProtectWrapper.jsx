@@ -1,20 +1,22 @@
-import React from 'react'
-import { useContext } from 'react'
-import { AuthContext } from '../../context/UserInfoProvider'
-import { useNavigate } from 'react-router-dom'
+import React from "react";
+import { useContext } from "react";
+import { AuthContext } from "../../context/UserInfoProvider";
+import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 
-function UserProtectWrapper({
-    children
-}) {
-    const {userData} = useContext(AuthContext)
-    const navigate = useNavigate();
-    if (!user.email) {
-        navigate('/login')
+function UserProtectWrapper({ children }) {
+  const { userData, loading } = useContext(AuthContext);
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!loading && !userData) {
+      navigate("/login", { replace: true });
     }
+  }, [userData, loading, navigate]);
+  if (loading) {
+    return <p>Loading...</p>;
+  }
 
-  return (
-    <>{children}</>
-  )
+  return <>{children}</>;
 }
 
-export default UserProtectWrapper
+export default UserProtectWrapper;

@@ -3,6 +3,10 @@ import { DB_NAME } from "../constants.js";
 
 const connectDB = async ()=>{
     try {
+        console.log(process.env.MONGODB_URL);
+        console.log(DB_NAME);
+        
+        console.log(`${process.env.MONGODB_URL}/${DB_NAME}`);
        const connectionInstance= await mongoose.connect(`${process.env.MONGODB_URL}/${DB_NAME}`);
        
         // const connectionInstance = await mongoose.connect(`${process.env.MONGODB_URL}/${DB_NAME}`);
